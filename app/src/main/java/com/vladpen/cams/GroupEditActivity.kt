@@ -16,7 +16,7 @@ import com.vladpen.cams.databinding.ActivityEditGroupBinding
 private const val STREAMS_MIN = 2
 private const val STREAMS_MAX = 4
 
-class EditGroupActivity : AppCompatActivity() {
+class GroupEditActivity : AppCompatActivity() {
     private val binding by lazy { ActivityEditGroupBinding.inflate(layoutInflater) }
     private var groupId: Int = -1
     private lateinit var streams: List<StreamDataModel>
@@ -82,11 +82,8 @@ class EditGroupActivity : AppCompatActivity() {
 
     @SuppressLint("ClickableViewAccessibility")
     private fun addStreamToView(streamId: Int) {
-        val tv = TextView(this)
+        val tv = View.inflate(this, R.layout.group_stream_item, null) as TextView
         tv.text = streams[streamId].name
-        tv.textSize = 18f
-        tv.setPadding(0, 10, 0, 10)
-        tv.setTextColor(getColor(R.color.white))
         binding.llStreams.addView(tv)
 
         tv.setOnTouchListener(object : OnSwipeListener(this) {
@@ -108,7 +105,7 @@ class EditGroupActivity : AppCompatActivity() {
             val i = item.itemId
             selectedStreams[i] = i
 
-            popup.menu.findItem(i).isVisible = false // removeItem(i)
+            popup.menu.findItem(i).isVisible = false
             addStreamToView(i)
 
             if (!popup.menu.hasVisibleItems() || selectedStreams.count() > 3)
@@ -149,7 +146,6 @@ class EditGroupActivity : AppCompatActivity() {
                 binding.etEditName.error = getString(R.string.err_group_exists)
                 ok = false
             }
-
             if (groups[i].streams.count() == ids.count() && groups[i].streams.containsAll(ids)) {
                 binding.tvStreamsError.text = getString(R.string.err_group_exists)
                 ok = false
