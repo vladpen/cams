@@ -1,28 +1,28 @@
 package com.vladpen
 
-import android.content.Context
 import android.content.Intent
 import android.content.Intent.FLAG_ACTIVITY_NEW_TASK
 import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
 import com.vladpen.cams.FilesActivity
+import com.vladpen.cams.MainApp.Companion.context
 import com.vladpen.cams.R
 import com.vladpen.cams.VideoActivity
 import com.vladpen.cams.databinding.FileItemBinding
 import java.text.DecimalFormat
 
-class FilesAdapter(
+class FileAdapter(
     private val dataSet: List<FileDataModel>,
     private val remotePath: String,
     private val streamId: Int,
     private val sftpUrl: String?) :
 
-    RecyclerView.Adapter<FilesAdapter.FileHolder>() {
+    RecyclerView.Adapter<FileAdapter.FileHolder>() {
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): FileHolder {
         val binding = FileItemBinding.inflate(LayoutInflater.from(parent.context), parent, false)
-        return FileHolder(parent.context, binding)
+        return FileHolder(binding)
     }
 
     override fun onBindViewHolder(holder: FileHolder, idx: Int) {
@@ -32,7 +32,7 @@ class FilesAdapter(
 
     override fun getItemCount(): Int = dataSet.count()
 
-    inner class FileHolder(private val context: Context, private val binding: FileItemBinding) :
+    inner class FileHolder(private val binding: FileItemBinding) :
         RecyclerView.ViewHolder(binding.root) {
         fun bind(row: FileDataModel) {
             with(binding) {
@@ -48,15 +48,15 @@ class FilesAdapter(
                     ivLabel.setBackgroundResource(R.drawable.ic_outline_folder_24)
                 }
                 clFileRow.setOnClickListener {
-                    navigate(context, row)
+                    navigate(row)
                 }
             }
         }
     }
 
-    private fun navigate(context: Context, file: FileDataModel) {
+    private fun navigate(file: FileDataModel) {
         if (!file.isDir) {
-            FileData(context, sftpUrl).remoteToCache(remotePath, file.name)
+            FileData(sftpUrl).remoteToCache(remotePath, file.name)
 
             val intent = Intent(context, VideoActivity::class.java)
                 .setFlags(FLAG_ACTIVITY_NEW_TASK)
