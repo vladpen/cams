@@ -1,13 +1,6 @@
-*.iml
 .gradle
-/local.properties
 /.idea
 /.kotlin
-.DS_Store
 /build
-/captures
-.externalNativeBuild
-.cxx
 local.properties
-/app/release/cams-release
 /app/release/cams-release.aab
