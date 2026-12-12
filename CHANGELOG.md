@@ -1,3 +1,7 @@
+## 2.5.4 - 2026-12-12
+- Component update
+- Universal APK file
+ 
 ## 2.5.3 - 2026-10-30
 Fix Android 17 'nearby devices' permission
 

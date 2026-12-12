@@ -42,15 +42,11 @@ width="200">
 
 ## Установка
 
-APK файл можно собрать самостоятельно, скачать с Github
-([64 бит](https://github.com/vladpen/cams/raw/main/app/release/cams-arm64-v8a-release.apk),
-[32 бит](https://github.com/vladpen/cams/raw/main/app/release/cams-armeabi-v7a-release.apk)),
-установить с помощью [F-Droid](https://f-droid.org/ru/packages/com.vladpen.cams/) (только для 64-битных платформ)
-или [RuStore](https://www.rustore.ru/catalog/app/com.vladpen.cams).
-Также вы можете установить и обновлять это приложение с помощью [Obtainium](https://github.com/ImranR98/Obtainium).
-В папке [app/release](https://github.com/vladpen/cams/tree/main/app/release)
-находятся файлы для 64-битной (arm64-v8a) и 32-битной (armeabi-v7a) архитектуры ARM,
-а также x86-64 и x86.
+APK файл можно собрать самостоятельно из исходного кода,
+[скачать с Github](https://github.com/vladpen/cams/releases) (рекомендуется),
+установить с помощью [F-Droid](https://f-droid.org/ru/packages/com.vladpen.cams/)
+или [RuStore](https://www.rustore.ru/catalog/app/com.vladpen.cams) (для версий ранее 2027 года).
+Также вы можете установить и обновлять приложение с помощью [Obtainium](https://github.com/ImranR98/Obtainium).
 
 ## Настройка
 
