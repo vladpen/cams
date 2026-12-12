@@ -1,6 +1,5 @@
 .gradle
 /.idea
 /.kotlin
-/build
+build/
 local.properties
-/app/release/cams-release.aab

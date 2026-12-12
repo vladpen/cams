@@ -2,10 +2,11 @@ package com.vladpen
 
 import android.content.Context
 import android.util.Log
-import com.google.gson.Gson
-import com.google.gson.reflect.TypeToken
 import com.vladpen.cams.MainApp.Companion.context
+import kotlinx.serialization.Serializable
+import kotlinx.serialization.json.Json
 
+@Serializable
 data class GroupDataModel(val name: String, var streams: MutableList<Int>)
 
 object GroupData {
@@ -63,7 +64,7 @@ object GroupData {
     }
 
     fun deleteStream(streamId: Int) {
-        for ((id, group) in groups.withIndex()) {
+        for ([id, group] in groups.withIndex()) {
             if (group.streams.contains(streamId))
                 group.streams.remove(streamId)
             for (i in group.streams.indices) {
@@ -77,15 +78,15 @@ object GroupData {
     }
 
     fun toJson(data: List<GroupDataModel>): String {
-        return Gson().toJson(data)
+        return Json.encodeToString(data)
     }
 
     fun fromJson(json: String): MutableList<GroupDataModel> {
         if (json == "")
             return groups
         try {
-            val listType = object : TypeToken<List<GroupDataModel>>() { }.type
-            groups = Gson().fromJson<List<GroupDataModel>>(json, listType).toMutableList()
+            val serializer = Json { ignoreUnknownKeys = true }
+            groups = serializer.decodeFromString<MutableList<GroupDataModel>>(json)
         } catch (e: Exception) {
             Log.e("GroupData", "Can't parse (${e.localizedMessage})")
         }

@@ -2,12 +2,13 @@ package com.vladpen
 
 import android.content.Context
 import android.util.Log
-import com.google.gson.Gson
-import com.google.gson.reflect.TypeToken
 import com.vladpen.Utils.getOption
 import com.vladpen.Utils.saveOption
 import com.vladpen.cams.MainApp.Companion.context
+import kotlinx.serialization.Serializable
+import kotlinx.serialization.json.Json
 
+@Serializable
 data class SourceDataModel(val type: String, var id: Int)
 
 object SourceData {
@@ -28,7 +29,7 @@ object SourceData {
                 fromJson(json)
                 validate()
             }
-        } catch (e: Exception) {
+        } catch (_: Exception) {
             createSources()
         }
         return sources
@@ -75,15 +76,15 @@ object SourceData {
     }
 
     fun toJson(data: List<SourceDataModel>): String {
-        return Gson().toJson(data)
+        return Json.encodeToString(data)
     }
 
-    fun fromJson(json: String): List<SourceDataModel> {
+    fun fromJson(json: String): MutableList<SourceDataModel> {
         if (json == "")
             return sources
         try {
-            val listType = object : TypeToken<List<SourceDataModel>>() { }.type
-            sources = Gson().fromJson<List<SourceDataModel>>(json, listType).toMutableList()
+            val serializer = Json { ignoreUnknownKeys = true }
+            sources = serializer.decodeFromString<MutableList<SourceDataModel>>(json)
         } catch (e: Exception) {
             Log.e("SourceData", "Can't parse (${e.localizedMessage})")
         }
@@ -127,7 +128,7 @@ object SourceData {
 
     fun saveStartup(source: SourceDataModel?) {
         context.openFileOutput(STARTUP_FILE_NAME, Context.MODE_PRIVATE).use {
-            it.write(Gson().toJson(source).toByteArray())
+            it.write(Json.encodeToString(source).toByteArray())
         }
     }
 
@@ -137,7 +138,7 @@ object SourceData {
                 val json = inputStream.bufferedReader().use {
                     it.readText()
                 }
-                return Gson().fromJson(json, SourceDataModel::class.java)
+                return Json.decodeFromString<SourceDataModel>(json)
             }
         } catch (e: Exception) {
             Log.e("SourceData", "Can't read startup (${e.localizedMessage})")

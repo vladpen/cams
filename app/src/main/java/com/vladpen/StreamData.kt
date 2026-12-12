@@ -2,19 +2,20 @@ package com.vladpen
 
 import android.content.Context
 import android.util.Log
-import com.google.gson.Gson
-import com.google.gson.reflect.TypeToken
 import com.vladpen.Utils.getOption
 import com.vladpen.Utils.saveOption
 import com.vladpen.cams.MainApp.Companion.context
+import kotlinx.serialization.Serializable
+import kotlinx.serialization.json.Json
 
+@Serializable
 data class StreamDataModel(
     val name: String,
     var url: String,
-    var url2: String?,
+    var url2: String? = null,
     val tcp: Boolean,
-    var sftp: String?,
-    val alert: Boolean?)
+    var sftp: String? = null,
+    val alert: Boolean? = null)
 
 object StreamData {
     private const val STREAM_FILE_NAME = "streams.json"
@@ -79,15 +80,15 @@ object StreamData {
     }
 
     fun toJson(data: List<StreamDataModel>): String {
-        return Gson().toJson(data)
+        return Json.encodeToString(data)
     }
 
     fun fromJson(json: String): MutableList<StreamDataModel> {
         if (json == "")
             return streams
         try {
-            val listType = object : TypeToken<List<StreamDataModel>>() { }.type
-            streams = Gson().fromJson<List<StreamDataModel>>(json, listType).toMutableList()
+            val serializer = Json { ignoreUnknownKeys = true }
+            streams = serializer.decodeFromString<MutableList<StreamDataModel>>(json)
         } catch (e: Exception) {
             Log.e("StreamData", "Can't parse json (${e.localizedMessage})")
         }
