@@ -19,6 +19,15 @@ android {
             abiFilters 'arm64-v8a', 'armeabi-v7a'
         }
     }
+    splits {
+        abi {
+            enable = true
+            reset()
+            //noinspection ChromeOsAbiSupport
+            include 'arm64-v8a', 'armeabi-v7a'
+            universalApk = true
+        }
+    }
     buildTypes {
         release {
             minifyEnabled = false
@@ -26,12 +35,12 @@ android {
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
         }
     }
+    buildFeatures {
+        viewBinding = true
+    }
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_21
         targetCompatibility = JavaVersion.VERSION_21
-    }
-    buildFeatures {
-        viewBinding = true
     }
     packaging {
         resources.excludes.add('META-INF/versions/9/OSGI-INF/MANIFEST.MF')
